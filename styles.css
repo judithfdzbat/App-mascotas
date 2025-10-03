@@ -1,0 +1,85 @@
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --text:#0f1222; --muted:#5a616c;
+  --brand:#1ea672; --brand-2:#2a7cf7; --ring:#22c97c;
+  --shadow: 0 8px 24px rgba(15,23,42,.08);
+  --radius: 16px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+body.theme-dark{
+  --bg:#0e1116; --surface:#131922; --text:#e6e9ee; --muted:#aab3c0;
+  --brand:#22c97c; --brand-2:#6ea8ff; --ring:#34f59a; --shadow: 0 10px 36px rgba(0,0,0,.35);
+}
+body{
+  background: radial-gradient(900px 520px at 10% -10%, rgba(34,201,124,.12), transparent 45%),
+              radial-gradient(800px 460px at 110% 10%, rgba(42,124,247,.08), transparent 40%),
+              var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* Topbar */
+.topbar{ position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(8px); border-bottom:1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+.brand{ display:flex; align-items:center; gap:10px; font-weight:700 }
+.logo{ width:28px; height:28px }
+.actions{ display:flex; gap:10px; flex-wrap:wrap }
+
+/* Buttons */
+.btn{ background: var(--surface); color: var(--text); border:1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  padding:10px 14px; border-radius:999px; cursor:pointer; transition: transform .2s var(--ease), background .2s var(--ease);
+  box-shadow: var(--shadow);
+}
+.btn:hover{ transform: translateY(-2px) }
+.btn.primary{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#fff; border:none }
+.btn.small{ padding:8px 10px; box-shadow:none }
+.btn.outline{ background:transparent; border: 1px dashed color-mix(in srgb, var(--text) 25%, transparent) }
+.btn.github{ text-decoration:none; display:inline-flex; align-items:center }
+
+.container{ max-width:1100px; margin: 16px auto; padding: 0 16px }
+
+/* Controls */
+.controls{ margin: 10px 0 16px }
+.search{ display:grid; grid-template-columns: 1fr 2fr auto auto; gap:10px; align-items:end }
+.field{ display:flex; flex-direction:column; gap:6px }
+input, select{ padding: 10px 12px; border-radius: 12px; border:1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  background: var(--surface); color: var(--text);
+}
+
+/* Grid */
+.grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap:16px; margin: 16px 0 40px }
+.card{ background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  overflow:hidden; display:flex; flex-direction:column; transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.card:hover{ transform: translateY(-6px) }
+.card:focus-visible{ outline:none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 60%, transparent), var(--shadow) }
+.thumb{ aspect-ratio: 16/10; background: color-mix(in srgb, var(--text) 7%, transparent); background-position:center; background-size: cover }
+.card-body{ padding: 12px 14px 14px; display:flex; flex-direction:column; gap:8px }
+.title{ margin:0; font-size:18px }
+.muted{ margin:0; color: var(--muted) }
+.card-actions{ margin-top:auto; display:flex; gap:8px }
+
+/* Skeleton */
+.skeleton .thumb{ position:relative; overflow:hidden }
+.skeleton .thumb::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--text) 10%, transparent) 40%, transparent 80%);
+  animation: shimmer 1.6s linear infinite;
+}
+.skeleton .title{ background: color-mix(in srgb, var(--text) 10%, transparent); height: 14px; width: 60%; border-radius: 6px }
+@keyframes shimmer{ 0%{ transform: translateX(-100%) } 100%{ transform: translateX(100%) } }
+
+/* Modal */
+dialog{ border:none; border-radius: 16px; padding:0; max-width: min(720px, 92vw); background: var(--surface); color: var(--text); box-shadow: 0 20px 40px rgba(0,0,0,.4) }
+dialog::backdrop{ background: rgba(0,0,0,.4) }
+.modal-content{ padding: 14px 16px 18px }
+.icon-btn{ position:absolute; right: 10px; top: 10px; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); background: var(--surface); border-radius: 10px; cursor:pointer; padding:6px 8px }
+.pet-hero{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom: 10px }
+.pet-hero .hero-img{ width:100%; border-radius: 12px }
+.columns{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.columns h4{ margin: 12px 0 6px }
+
+/* Footer */
+.footer{ text-align:center; color: var(--muted); margin: 24px 0 32px }
